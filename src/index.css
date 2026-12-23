@@ -1,17 +1,53 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    --font-sans: 'Plus Jakarta Sans', sans-serif;
-    --font-arabic: 'Amiri', serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-arabic: 'Amiri', 'Cairo', serif;
     --font-cairo: 'Cairo', sans-serif;
+
+    /* ubaidraza.net Signature Palette (Light Default) */
+    --theme-main: #f3f4f6;
+    --theme-main-2: #108ce4;
+    --theme-main-3: #f3f4f6;
+    --theme-main-4: #ffffff;
+    --theme-main-5: #ffffff;
+    --bg-footer: #235088;
+    --dropdown: #f3f4f6;
+    --media-bg: #ffffff;
+    --text-1: #444b51;
+    --text-dark: #10171f;
+    --text-light: #606060;
+    --bg-main-dark: #0056bd;
+    --bg-main-dark-2: #DD303E;
+    --accent-gold: #c99a1e;
+    --border-subtle: rgba(16, 23, 31, 0.09);
+  }
+
+  :root.dark,
+  [data-theme="dark"] {
+    --theme-main: #141519;
+    --theme-main-2: #108ce4;
+    --theme-main-3: #191a1f;
+    --theme-main-4: #141519;
+    --theme-main-5: #191a1f;
+    --bg-footer: #000812;
+    --dropdown: #252730;
+    --media-bg: #252730;
+    --text-1: #ffffff;
+    --text-dark: #ffffff;
+    --text-light: #9a9a9a;
+    --accent-gold: #d4af37;
+    --border-subtle: rgba(255, 255, 255, 0.1);
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #0B192C;
-    color: #F8FAFC;
+    font-family: var(--font-sans);
+    background-color: var(--theme-main);
+    color: var(--text-1);
     overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 }
 
@@ -23,117 +59,192 @@
   font-family: 'Cairo', sans-serif;
 }
 
-/* Islamic Geometric Subtle Grid Pattern */
-.bg-islamic-pattern {
-  background-color: #0B192C;
-  background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
-                    radial-gradient(rgba(15, 81, 50, 0.12) 1.5px, transparent 1.5px);
-  background-size: 32px 32px, 64px 64px;
+/* Signature subtle academic dot canvas */
+.bg-scholar-dots {
+  background-image:
+    radial-gradient(rgba(16, 140, 228, 0.09) 1px, transparent 1px),
+    radial-gradient(rgba(201, 154, 30, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px, 56px 56px;
   background-position: 0 0, 16px 16px;
 }
 
-/* Luxury Gold & Emerald Glow Borders */
-.gold-gradient-border {
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  box-shadow: 0 0 25px -5px rgba(212, 175, 55, 0.15);
+.dark .bg-scholar-dots {
+  background-image:
+    radial-gradient(rgba(16, 140, 228, 0.12) 1px, transparent 1px),
+    radial-gradient(rgba(212, 175, 55, 0.09) 1px, transparent 1px);
 }
 
-.gold-gradient-border:hover {
-  border-color: rgba(212, 175, 55, 0.7);
-  box-shadow: 0 0 35px -5px rgba(212, 175, 55, 0.25);
+/* ubaidraza.net Centered Section Heading */
+.theme-h2 {
+  color: var(--text-dark);
+  font-size: clamp(1.625rem, 2.6vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.emerald-gradient-border {
-  border: 1px solid rgba(15, 81, 50, 0.45);
+/* ubaidraza.net Signature Primary Button with smooth expanding hover fill */
+.theme-main-btn {
+  border: 2px solid transparent;
+  width: fit-content;
+  background: var(--theme-main-2);
+  color: #ffffff;
+  padding: 10px 22px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+  cursor: pointer;
 }
 
-.glass-panel {
-  background: rgba(16, 36, 62, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 175, 55, 0.18);
+.theme-main-btn::before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  border-radius: 50%;
+  background-color: var(--theme-main-4);
+  z-index: -1;
+  transition: width 0.45s ease, height 0.45s ease;
+  transform: scale(2.2);
 }
 
-.glass-card {
-  background: rgba(11, 25, 44, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.theme-main-btn:hover {
+  color: var(--theme-main-2);
+  border-color: var(--theme-main-2);
 }
 
-.glass-card:hover {
-  border-color: rgba(212, 175, 55, 0.4);
+.theme-main-btn:hover::before {
+  width: 240px;
+  height: 240px;
 }
 
-/* Subtle Shimmer for Gold Accents */
-@keyframes goldShimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+/* ubaidraza.net Navigation Link Sliding Bottom Underline */
+.nav-underline {
+  position: relative;
 }
 
-/* Twinkling Stars Keyframes: Smooth Dimming and Brightening */
+.nav-underline::before {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #108ce4;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.nav-underline:hover::before,
+.nav-underline-active::before {
+  width: 100%;
+}
+
+/* ubaidraza.net Signature Theme Toggle Slider */
+.theme-toggle-slider {
+  width: 58px;
+  height: 28px;
+  background-color: #ffffff;
+  border-radius: 6px;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid #108ce4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.dark .theme-toggle-slider {
+  background-color: #252730;
+  border-color: #108ce4;
+}
+
+.theme-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background-color: #108ce4;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .theme-toggle-knob {
+  transform: translateX(30px);
+}
+
+/* Subtle Twinkling Stars Animation */
 @keyframes starTwinkle {
   0%, 100% {
-    opacity: 0.15;
+    opacity: 0.18;
     transform: scale(0.75);
   }
   50% {
-    opacity: 0.95;
-    transform: scale(1.2);
-    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.8));
+    opacity: 0.9;
+    transform: scale(1.15);
   }
 }
 
 @keyframes gridDotsPulse {
-  0%, 100% {
-    opacity: 0.35;
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes heroPortraitIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
   }
-  50% {
-    opacity: 0.85;
-  }
-}
-
-.animate-twinkle-1 {
-  animation: starTwinkle 3.2s ease-in-out infinite;
-}
-
-.animate-twinkle-2 {
-  animation: starTwinkle 4.5s ease-in-out infinite 1.2s;
-}
-
-.animate-twinkle-3 {
-  animation: starTwinkle 5.8s ease-in-out infinite 2.4s;
-}
-
-.animate-twinkle-4 {
-  animation: starTwinkle 3.9s ease-in-out infinite 0.7s;
-}
-
-.animate-dots-pulse {
-  animation: gridDotsPulse 6s ease-in-out infinite;
-}
-
-@keyframes bubbleIllumination {
-  0%, 100% {
-    box-shadow: 0 0 16px rgba(212, 175, 55, 0.4), inset 0 0 10px rgba(212, 175, 55, 0.2);
-    border-color: rgba(212, 175, 55, 0.9);
-    transform: scale(1.05);
-  }
-  50% {
-    box-shadow: 0 0 22px rgba(220, 38, 38, 0.55), inset 0 0 12px rgba(220, 38, 38, 0.25);
-    border-color: rgba(239, 68, 68, 0.95);
-    transform: scale(1.08);
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
-.bubble-illuminated {
-  animation: bubbleIllumination 2s ease-in-out infinite;
-}
+.animate-twinkle-1 { animation: starTwinkle 3.4s ease-in-out infinite; }
+.animate-twinkle-2 { animation: starTwinkle 4.6s ease-in-out infinite 1.1s; }
+.animate-twinkle-3 { animation: starTwinkle 5.6s ease-in-out infinite 2.2s; }
+.animate-twinkle-4 { animation: starTwinkle 4.0s ease-in-out infinite 0.7s; }
+.animate-dots-pulse { animation: gridDotsPulse 6s ease-in-out infinite; }
+.animate-hero-in { animation: heroPortraitIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 .text-gold-gradient {
-  background: linear-gradient(135deg, #F9E79F 0%, #D4AF37 50%, #AA8010 100%);
+  background: linear-gradient(135deg, #c99a1e 0%, #d4af37 50%, #996c0b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.dark .text-gold-gradient {
+  background: linear-gradient(135deg, #F9E79F 0%, #D4AF37 50%, #C59B27 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle-1,
+  .animate-twinkle-2,
+  .animate-twinkle-3,
+  .animate-twinkle-4,
+  .animate-dots-pulse,
+  .animate-hero-in {
+    animation: none;
+  }
 }
 
 /* Print CV Styling */
@@ -142,7 +253,7 @@
     display: none !important;
   }
   body {
-    background: white !important;
-    color: black !important;
+    background: #ffffff !important;
+    color: #000000 !important;
   }
 }

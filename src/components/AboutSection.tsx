@@ -5,8 +5,6 @@ import {
   Award,
   Compass,
   FileCheck,
-  CheckCircle2,
-  Sparkles,
 } from 'lucide-react';
 import { ABOUT_ME_TEXT } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
@@ -96,71 +94,65 @@ export const AboutSection: React.FC = () => {
       ];
 
   return (
-    <section id="about" className="py-24 relative bg-[#0B192C]">
+    <section
+      id="about"
+      className="py-20 bg-[#f3f4f6] dark:bg-[#191a1f] border-t border-slate-200/70 dark:border-white/10 transition-colors duration-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#D4AF37] mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{t.kicker}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            {t.heading}
-          </h2>
-          <div className="mt-2 font-arabic text-lg text-emerald-400">
+        {/* Centered ubaidraza.net Section Header */}
+        <div className="flex flex-col items-center text-center mb-14">
+          <p className="text-xs font-semibold text-[#108ce4] mb-1.5">
+            {t.kicker}
+          </p>
+          <h2 className="theme-h2">{t.heading}</h2>
+          <p className="mt-1.5 font-arabic text-xl text-[#235088] dark:text-[#d4af37]">
             {t.arabicSubtitle}
-          </div>
-          <div className="w-16 h-1 bg-[#D4AF37] rounded-full mt-4" />
+          </p>
+          <div className="w-16 h-[3px] bg-[#108ce4] rounded-full mt-3.5" />
         </div>
 
-        {/* 2-Column Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Biography Text */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="p-8 rounded-2xl bg-[#10243E]/60 border border-slate-800 shadow-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#D4AF37]/5 rounded-bl-full pointer-events-none" />
-              
-              <div className="flex items-center gap-2 text-xs text-[#D4AF37] font-semibold uppercase tracking-wider mb-4">
-                <span>{t.personalBioTag}</span>
-              </div>
+        {/* 2-Column Balanced Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Biography Card */}
+          <div className="lg:col-span-7">
+            <div className="p-7 sm:p-9 rounded-xl bg-white dark:bg-[#141519] shadow-sm border border-slate-200/80 dark:border-white/10">
+              <p className="text-xs font-semibold text-[#108ce4] mb-4">
+                {t.personalBioTag}
+              </p>
 
-              {/* Exact Bio Text with Editorial Typography */}
-              <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+              <div className="space-y-4 text-[#444b51] dark:text-slate-300 text-sm sm:text-[15px] leading-relaxed">
                 {paragraphs.map((p, idx) => (
                   <p
                     key={idx}
-                    className={
-                      idx === 0 && !isArabic
-                        ? 'text-white font-medium first-letter:text-3xl first-letter:font-bold first-letter:text-[#D4AF37] first-letter:mr-1 first-letter:float-left'
-                        : 'text-slate-300'
-                    }
+                    className={idx === 0 ? 'text-[#10171f] dark:text-white font-medium' : ''}
                   >
                     {p}
                   </p>
                 ))}
               </div>
 
-              {/* Scholarly Creed Quote Banner */}
-              <div className="mt-8 pt-6 border-t border-slate-700/60 bg-gradient-to-r from-[#0F5132]/20 to-transparent p-4 rounded-xl border-l-2 border-l-[#D4AF37]">
-                <p className="font-arabic text-base sm:text-lg text-emerald-300 leading-loose mb-1 text-right" dir="rtl">
+              {/* Clean Scholarly Quote Block */}
+              <div className="mt-8 p-5 rounded-lg bg-[#f3f4f6] dark:bg-[#191a1f] border border-slate-200/80 dark:border-white/10">
+                <p
+                  className="font-arabic text-lg sm:text-xl text-[#235088] dark:text-[#d4af37] leading-loose text-right mb-1.5"
+                  dir="rtl"
+                >
                   «تَعَلَّمُوا الْعَرَبِيَّةَ فَإِنَّهَا تُثَبِّتُ الْعَقْلَ وَتَزِيدُ فِي الْمُرُوءَةِ»
                 </p>
-                <p className="text-xs text-slate-400 italic">
+                <p className="text-xs sm:text-sm text-[#606060] dark:text-[#9a9a9a] italic">
                   {t.quote}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Key Milestones */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="mb-2">
-              <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                <span>{t.milestonesTitle}</span>
+          {/* Core Academic Milestones */}
+          <div className="lg:col-span-5 space-y-3.5">
+            <div className="mb-3">
+              <h3 className="text-lg font-bold text-[#10171f] dark:text-white">
+                {t.milestonesTitle}
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#606060] dark:text-[#9a9a9a] mt-0.5">
                 {t.milestonesDesc}
               </p>
             </div>
@@ -170,20 +162,20 @@ export const AboutSection: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="p-4 rounded-xl bg-[#10243E]/40 hover:bg-[#10243E]/80 border border-slate-800 hover:border-[#D4AF37]/50 transition-all duration-200 group"
+                  className="p-4 rounded-xl bg-white dark:bg-[#141519] border border-slate-200/80 dark:border-white/10 hover:border-[#108ce4] hover:shadow-md transition-all duration-200"
                 >
                   <div className="flex items-start gap-3.5">
-                    <div className="p-2.5 rounded-lg bg-[#0F5132]/30 text-[#D4AF37] border border-[#0F5132]/60 group-hover:bg-[#0F5132]/60 transition-colors shrink-0">
+                    <div className="p-2.5 rounded-lg bg-[#108ce4]/10 text-[#108ce4] shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-sm font-semibold text-white group-hover:text-[#D4AF37] transition-colors">
+                      <h4 className="text-sm font-bold text-[#10171f] dark:text-white">
                         {item.title}
                       </h4>
-                      <p className="text-xs font-medium text-emerald-400 mt-0.5">
+                      <p className="text-xs font-semibold text-[#108ce4] mt-0.5">
                         {item.subtitle}
                       </p>
-                      <p className="text-xs text-slate-400 mt-1 leading-normal">
+                      <p className="text-xs text-[#606060] dark:text-[#9a9a9a] mt-1 leading-relaxed">
                         {item.detail}
                       </p>
                     </div>
@@ -192,26 +184,20 @@ export const AboutSection: React.FC = () => {
               );
             })}
 
-            {/* Quick Action Box */}
-            <div className="p-5 rounded-xl bg-gradient-to-br from-[#0F5132]/40 to-[#0B192C] border border-[#D4AF37]/30 text-center">
-              <div className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mb-1">
-                {t.collaborateTitle}
-              </div>
-              <p className="text-xs text-slate-300 mb-3">
+            <div className="p-6 rounded-xl bg-[#235088] dark:bg-[#141519] border border-[#235088] dark:border-white/10 text-center text-white mt-4">
+              <div className="text-sm font-bold mb-1">{t.collaborateTitle}</div>
+              <p className="text-xs text-slate-200 mb-4 leading-relaxed">
                 {t.collaborateDesc}
               </p>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#0B192C] bg-[#D4AF37] hover:bg-[#E5C358] rounded-lg transition-colors"
+                className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold bg-[#108ce4] hover:bg-[#38a6f5] text-white rounded-lg transition-colors"
               >
-                <CheckCircle2 className="w-3.5 h-3.5" />
                 {t.collaborateBtn}
               </a>
             </div>
-
           </div>
         </div>
-
       </div>
     </section>
   );

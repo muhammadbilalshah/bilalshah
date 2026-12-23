@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Award, GraduationCap, Globe, ShoppingBag } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { Menu, X, Globe, Sun, Moon, ShoppingBag, FileText } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import { TRANSLATIONS } from '../data/translations';
 
 interface NavbarProps {
@@ -10,6 +10,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   const { language, toggleLanguage, isArabic } = useLanguage();
+  const { isDark, toggleTheme } = useTheme();
   const t = TRANSLATIONS[language].nav;
 
   const [isScrolled, setIsScrolled] = useState(false);
@@ -25,10 +26,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     { label: t.credentials, href: '#certificates' },
   ];
 
-  // Track scroll depth
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 24);
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (totalHeight > 0) {
         const progress = (window.scrollY / totalHeight) * 100;
@@ -41,19 +41,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Sequentially illuminate bubbles one by one
+  // Gentle sequential highlight cycling through nav links
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveBubbleIndex((prev) => (prev + 1) % navLinks.length);
-    }, 2200);
+    }, 2400);
     return () => clearInterval(timer);
   }, [navLinks.length]);
 
   return (
     <>
-      {/* Subtle Golden Scroll Depth Progress Bar */}
+      {/* Subtle Golden Scroll Progress Bar at very top edge */}
       <div
-        className="fixed top-0 left-0 right-0 h-[2.5px] sm:h-[3px] bg-black/20 z-50 pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[4px] bg-transparent z-50 pointer-events-none"
         role="progressbar"
         aria-label="Page scroll progress"
         aria-valuenow={Math.round(scrollProgress)}
@@ -61,198 +61,143 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
         aria-valuemax={100}
       >
         <div
-          className="h-full bg-gradient-to-r from-[#AA8010] via-[#D4AF37] to-[#F3DC88] shadow-[0_0_8px_rgba(212,175,55,0.75)] transition-[width] duration-150 ease-out"
+          className="h-full bg-gradient-to-r from-[#b88912] via-[#d4af37] to-[#f3dc88] shadow-[0_0_10px_rgba(212,175,55,0.75)] transition-[width] duration-150 ease-out"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#0B192C]/95 backdrop-blur-md border-b border-[#D4AF37]/25 shadow-xl shadow-black/30 py-2.5'
-            : 'bg-[#0B192C]/75 backdrop-blur-sm py-3.5 border-b border-white/5'
+            ? 'bg-[#f3f4f6]/95 dark:bg-[#141519]/95 backdrop-blur-md shadow-md border-b border-slate-200 dark:border-white/10 py-2.5'
+            : 'bg-[#f3f4f6] dark:bg-[#141519] border-b border-slate-200/80 dark:border-white/10 py-3'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-2 lg:gap-4">
-            
-            {/* Zone 1: Language Switcher Button (Replaced circular 'ب' icon) + Scholar Name */}
-            <div className="flex items-center gap-3 shrink-0">
-              {/* Prominent High-Visibility Bilingual Switcher Button */}
+        <div className="w-full px-4 sm:px-8 lg:px-12">
+          <div className="flex items-center justify-between gap-3 lg:gap-6">
+            {/* Zone 1: Language Switcher (replacing circular 'ب') + Clean Scholar Name */}
+            <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
               <button
                 onClick={toggleLanguage}
                 title={
                   isArabic
-                    ? 'Switch to English / کلک کریں انگریزی میں پڑھنے کے لیے'
-                    : 'التحويل إلى العربية / کلک کریں عربی میں پڑھنے کے لیے'
+                    ? 'Switch to English'
+                    : 'التحويل إلى العربية'
                 }
-                className="flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#10243E] via-[#0F5132] to-[#10243E] hover:from-[#18365D] hover:to-[#12633E] border-2 border-[#D4AF37] text-xs font-bold text-white shadow-[0_0_15px_rgba(212,175,55,0.45)] transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group"
                 aria-label="Toggle language between Arabic and English"
+                className="group inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md bg-white dark:bg-[#252730] border border-[#108ce4] text-[11px] sm:text-xs font-bold text-[#10171f] dark:text-white hover:bg-[#108ce4] hover:text-white transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Globe className="w-4 h-4 text-[#D4AF37] group-hover:rotate-45 transition-transform shrink-0" />
-                <div className="flex flex-col text-left leading-tight">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold">
-                    <span className={isArabic ? 'text-[#D4AF37]' : 'text-slate-300'}>العربية</span>
-                    <span className="text-slate-500 font-normal">|</span>
-                    <span className={!isArabic ? 'text-[#D4AF37]' : 'text-slate-300'}>English</span>
-                  </div>
-                  <span className="text-[9px] text-emerald-300 font-normal hidden md:inline">
-                    {isArabic ? 'قراءة بالإنجليزية' : 'للقراءة بالعربية'}
-                  </span>
-                </div>
+                <Globe className="w-3.5 h-3.5 text-[#108ce4] group-hover:text-white shrink-0" />
+                <span className={isArabic ? 'text-[#108ce4] group-hover:text-white dark:text-[#4cb2ff] font-extrabold' : ''}>العربية</span>
+                <span className="opacity-40">|</span>
+                <span className={!isArabic ? 'text-[#108ce4] group-hover:text-white dark:text-[#4cb2ff] font-extrabold' : ''}>EN</span>
               </button>
 
-              {/* Scholar Name */}
               <a
                 href="#"
-                className="flex flex-col text-sm sm:text-base font-extrabold tracking-tight text-[#F8FAFC] hover:text-[#D4AF37] transition-colors whitespace-nowrap"
+                className="text-sm sm:text-base font-extrabold tracking-tight text-[#10171f] dark:text-white hover:text-[#108ce4] dark:hover:text-[#108ce4] transition-colors whitespace-nowrap shrink-0"
               >
-                <span>{isArabic ? 'محمد بلال شاہ' : 'MUHAMMAD BILAL SHAH'}</span>
-                <span className="text-[10px] font-normal text-[#D4AF37] tracking-wider uppercase">
-                  {isArabic ? 'باحث ومحاضر لغوي' : 'Arabic Scholar & Researcher'}
-                </span>
+                {isArabic ? 'محمد بلال شاہ' : 'MUHAMMAD BILAL SHAH'}
               </a>
             </div>
 
-            {/* Zone 2: Navigation Links inside Sequentially Illuminating Bubbles + Spotlight Brand */}
-            <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2 text-xs font-medium">
-              {/* Standout First-Attention Spotlight: Azan Tracksuits */}
+            {/* Zone 2: Clean Typographic Nav Links with sliding #108ce4 underline + Azan Tracksuits Spotlight */}
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-semibold">
+              {/* First-Attention Brand Spotlight: Azan Tracksuits */}
               <a
                 href="#azan-tracksuits"
-                className="px-3 xl:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F3DC88] to-[#D4AF37] hover:from-[#F3DC88] hover:to-[#D4AF37] text-[#0B192C] font-extrabold border border-white/50 shadow-[0_0_18px_rgba(212,175,55,0.65)] hover:shadow-[0_0_26px_rgba(212,175,55,0.95)] transition-all duration-300 hover:scale-105 whitespace-nowrap shrink-0 flex items-center gap-1.5 relative"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#DD303E] hover:bg-[#c12432] text-white font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
               >
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-600 opacity-85" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600" />
-                </span>
-                <ShoppingBag className="w-3.5 h-3.5 text-[#0B192C] shrink-0" />
+                <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
                 <span>{t.azanTracksuits}</span>
               </a>
 
               {navLinks.map((link, idx) => {
-                const isIlluminated = activeBubbleIndex === idx;
+                const isActive = activeBubbleIndex === idx;
                 return (
                   <a
                     key={link.label}
                     href={link.href}
-                    className={`px-2.5 xl:px-3 py-1.5 rounded-full transition-all duration-500 whitespace-nowrap shrink-0 flex items-center gap-1.5 relative ${
-                      isIlluminated
-                        ? 'bubble-illuminated bg-gradient-to-r from-[#D4AF37]/25 via-red-950/40 to-[#0F5132]/30 text-white font-bold border border-[#D4AF37]'
-                        : 'bg-slate-900/60 hover:bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/60 hover:border-[#D4AF37]/40'
+                    className={`nav-underline py-1.5 transition-colors whitespace-nowrap shrink-0 ${
+                      isActive
+                        ? 'nav-underline-active text-[#108ce4]'
+                        : 'text-[#444b51] dark:text-slate-200 hover:text-[#108ce4]'
                     }`}
                   >
-                    {isIlluminated && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping inline-block" />
-                    )}
-                    <span>{link.label}</span>
+                    {link.label}
                   </a>
                 );
               })}
             </nav>
 
-            {/* Zone 3: Primary Actions (Google Scholar & High-attraction RED CV button) */}
-            <div className="hidden sm:flex items-center gap-2 shrink-0">
-              <a
-                href={PERSONAL_INFO.googleScholarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Google Scholar Profile"
-                className="px-2.5 xl:px-3 py-1.5 text-xs font-semibold text-slate-200 hover:text-white bg-[#10243E] hover:bg-[#1A365D] border border-slate-700 hover:border-[#D4AF37]/60 rounded-full transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5"
+            {/* Zone 3: Theme Slider (ubaidraza.net signature) + Primary Action Button */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                onClick={toggleTheme}
+                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                title={isDark ? 'Light Mode' : 'Dark Mode'}
+                className="theme-toggle-slider shrink-0"
               >
-                <GraduationCap className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span className="hidden xl:inline">{t.scholarCitations}</span>
-              </a>
+                <Sun className={`w-3.5 h-3.5 relative z-10 transition-colors ${!isDark ? 'text-white' : 'text-slate-400'}`} />
+                <Moon className={`w-3.5 h-3.5 relative z-10 transition-colors ${isDark ? 'text-white' : 'text-[#444b51]'}`} />
+                <span className="theme-toggle-knob" />
+              </button>
 
               <button
                 onClick={onOpenResume}
-                className="px-3.5 xl:px-4 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 rounded-full transition-all shadow-[0_0_15px_rgba(220,38,38,0.5)] hover:shadow-[0_0_22px_rgba(220,38,38,0.8)] whitespace-nowrap shrink-0 flex items-center gap-1.5 active:scale-95"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#235088] hover:bg-[#0056bd] text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Award className="w-3.5 h-3.5 text-white" />
+                <FileText className="w-3.5 h-3.5" />
                 <span>{t.viewCV}</span>
               </button>
-            </div>
 
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 text-slate-300 hover:text-white focus:outline-none"
-              aria-label="Toggle Navigation"
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+              {/* Mobile Menu Toggle */}
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="lg:hidden p-1.5 text-[#108ce4] hover:bg-white dark:hover:bg-[#252730] rounded-md transition-colors cursor-pointer"
+                aria-label="Toggle Navigation"
+              >
+                {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
 
-          {/* Mobile Dropdown Menu with Language Switcher */}
+          {/* Mobile Dropdown Menu */}
           {isMobileMenuOpen && (
-            <div className="lg:hidden mt-3 p-4 bg-[#0B192C]/98 backdrop-blur-xl border border-[#D4AF37]/30 rounded-2xl shadow-2xl flex flex-col gap-3 animate-in fade-in duration-200">
-              {/* Mobile Language Switcher */}
-              <button
-                onClick={() => {
-                  toggleLanguage();
-                  setIsMobileMenuOpen(false);
-                }}
-                className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-[#10243E] via-[#0F5132]/60 to-[#10243E] border border-[#D4AF37]/70 text-xs font-bold text-white flex items-center justify-center gap-2"
-              >
-                <Globe className="w-4 h-4 text-[#D4AF37]" />
-                <span>{isArabic ? 'التحويل إلى الإنجليزية (Switch to English)' : 'اقرأ باللغة العربية (Read in Arabic)'}</span>
-              </button>
-
+            <div className="lg:hidden mt-3 p-4 bg-white dark:bg-[#191a1f] border border-slate-200 dark:border-white/10 rounded-xl shadow-xl flex flex-col gap-3">
               {/* Mobile Spotlight: Azan Tracksuits */}
               <a
                 href="#azan-tracksuits"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#F3DC88] to-[#D4AF37] text-[#0B192C] text-xs font-extrabold flex items-center justify-center gap-2 shadow-[0_0_18px_rgba(212,175,55,0.5)]"
+                className="w-full py-2.5 px-4 rounded-lg bg-[#DD303E] hover:bg-[#c12432] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm"
               >
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-600 opacity-85" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600" />
-                </span>
-                <ShoppingBag className="w-4 h-4 text-[#0B192C]" />
+                <ShoppingBag className="w-4 h-4" />
                 <span>{t.azanTracksuits}</span>
               </a>
 
               <div className="grid grid-cols-2 gap-2">
-                {navLinks.map((link, idx) => {
-                  const isIlluminated = activeBubbleIndex === idx;
-                  return (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={`text-xs font-medium py-2 px-3 rounded-full transition-colors text-center ${
-                        isIlluminated
-                          ? 'bg-red-950/50 border border-red-500/80 text-white font-bold'
-                          : 'bg-slate-800/60 text-slate-300 hover:text-white border border-slate-700/60'
-                      }`}
-                    >
-                      {link.label}
-                    </a>
-                  );
-                })}
+                {navLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-xs font-semibold py-2.5 px-3 rounded-lg bg-[#f3f4f6] dark:bg-[#252730] text-[#444b51] dark:text-slate-200 hover:text-[#108ce4] transition-colors text-center"
+                  >
+                    {link.label}
+                  </a>
+                ))}
               </div>
 
-              <div className="pt-2 border-t border-slate-700/60 flex flex-col gap-2">
-                <a
-                  href={PERSONAL_INFO.googleScholarUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2 px-3 text-xs font-semibold text-center text-slate-200 bg-[#10243E] border border-slate-700 rounded-full flex items-center justify-center gap-2"
-                >
-                  <GraduationCap className="w-4 h-4 text-[#D4AF37]" />
-                  <span>Google Scholar Citations</span>
-                </a>
-
-                <button
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    onOpenResume();
-                  }}
-                  className="w-full py-2.5 px-3 text-xs font-bold text-center text-white bg-gradient-to-r from-red-600 to-rose-600 rounded-full shadow-lg shadow-red-900/40 flex items-center justify-center gap-2"
-                >
-                  <Award className="w-4 h-4" />
-                  <span>{t.viewCV}</span>
-                </button>
-              </div>
+              <button
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onOpenResume();
+                }}
+                className="w-full py-2.5 px-4 text-xs font-bold text-white bg-[#235088] hover:bg-[#0056bd] rounded-lg flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <FileText className="w-4 h-4" />
+                <span>{t.viewCV}</span>
+              </button>
             </div>
           )}
         </div>

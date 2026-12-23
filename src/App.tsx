@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { LanguageProvider } from './context/LanguageContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -18,53 +19,36 @@ export default function App() {
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
 
   return (
-    <LanguageProvider>
-      <div className="min-h-screen bg-[#0B192C] text-[#F8FAFC] flex flex-col font-sans selection:bg-[#D4AF37]/30 selection:text-[#F8FAFC]">
-        {/* Navigation Top Bar */}
-        <Navbar onOpenResume={() => setIsResumeModalOpen(true)} />
+    <ThemeProvider>
+      <LanguageProvider>
+        <div className="min-h-screen bg-[#f3f4f6] dark:bg-[#141519] text-[#444b51] dark:text-slate-100 flex flex-col font-sans selection:bg-[#108ce4]/20 selection:text-[#10171f] dark:selection:text-white transition-colors duration-200">
+          {/* Navigation Top Bar */}
+          <Navbar onOpenResume={() => setIsResumeModalOpen(true)} />
 
-      {/* Main Content Area */}
-      <main className="flex-1">
-        {/* 1. Hero Section (Centerpiece Profile Photo & Golden Frame) */}
-        <HeroSection />
+          {/* Main Content Area — alternating white & slate bands matching ubaidraza.net */}
+          <main className="flex-1">
+            <HeroSection />
+            <AboutSection />
+            <ExpertiseSection />
+            <ExperienceSection />
+            <EducationSection />
+            <CertificatesGallery />
+            <KanzulArabiShowcase />
+            <AzanTracksuitsSection />
+            <LanguagesSkillsSection />
+            <ContactSection onOpenResume={() => setIsResumeModalOpen(true)} />
+          </main>
 
-        {/* 2. About Me Section (Exact Biography & Milestone Highlights) */}
-        <AboutSection />
+          {/* Floating Social & WhatsApp Action Stack */}
+          <FloatingWhatsApp />
 
-        {/* 3. Core Areas of Expertise (8 Modern Pillars) */}
-        <ExpertiseSection />
-
-        {/* 4. Professional Experience (Vertical Timeline) */}
-        <ExperienceSection />
-
-        {/* 5. Education & Academic Qualifications + Featured Lecture */}
-        <EducationSection />
-
-        {/* 6. Academic Credentials, Degrees & Certifications Gallery (CRITICAL FEATURE with Lightbox & Upload) */}
-        <CertificatesGallery />
-
-        {/* 7. Featured Digital Initiative: Kanzul Arabi (کنز العربی) */}
-        <KanzulArabiShowcase />
-
-        {/* 8. International Apparel Venture: Azan Tracksuits */}
-        <AzanTracksuitsSection />
-
-        {/* 9. Languages & Scholarly Skills */}
-        <LanguagesSkillsSection />
-
-        {/* 9. Contact & Social Channels */}
-        <ContactSection onOpenResume={() => setIsResumeModalOpen(true)} />
-      </main>
-
-      {/* Floating WhatsApp Chat Button */}
-      <FloatingWhatsApp />
-
-      {/* Printable Academic Curriculum Vitae (CV) Modal */}
-      <ResumeModal
-        isOpen={isResumeModalOpen}
-        onClose={() => setIsResumeModalOpen(false)}
-      />
-    </div>
-  </LanguageProvider>
+          {/* Printable Academic Curriculum Vitae (CV) Modal */}
+          <ResumeModal
+            isOpen={isResumeModalOpen}
+            onClose={() => setIsResumeModalOpen(false)}
+          />
+        </div>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Globe2, Sparkles, Check, Copy } from 'lucide-react';
+import { Globe2, Check, Copy } from 'lucide-react';
 import { LANGUAGES_DATA, CORE_SKILLS } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
@@ -16,60 +16,56 @@ export const LanguagesSkillsSection: React.FC = () => {
   };
 
   return (
-    <section className="py-24 relative bg-[#0B192C]">
+    <section className="py-20 bg-white dark:bg-[#141519] border-t border-slate-200/70 dark:border-white/10 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#D4AF37] mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{t.kicker}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            {t.heading}
-          </h2>
-          <div className="mt-2 font-arabic text-lg text-emerald-400">
+        <div className="flex flex-col items-center text-center mb-14">
+          <p className="text-xs font-semibold text-[#108ce4] mb-1.5">
+            {t.kicker}
+          </p>
+          <h2 className="theme-h2">{t.heading}</h2>
+          <p className="mt-1.5 font-arabic text-xl text-[#235088] dark:text-[#d4af37]">
             {t.arabicSubtitle}
-          </div>
-          <p className="max-w-2xl text-slate-400 text-sm mt-3">
+          </p>
+          <p className="max-w-2xl text-[#606060] dark:text-[#9a9a9a] text-sm mt-3">
             {t.desc}
           </p>
-          <div className="w-16 h-1 bg-[#D4AF37] rounded-full mt-4" />
+          <div className="w-16 h-[3px] bg-[#108ce4] rounded-full mt-3.5" />
         </div>
 
-        {/* 2-Column Split: Languages on Left, Core Skills on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          
-          {/* Left Column: 4 Languages with Interactive Progress Bars */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="p-8 rounded-2xl bg-[#10243E]/50 border border-slate-800 shadow-xl">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#D4AF37] uppercase tracking-wider mb-6">
-                <Globe2 className="w-4 h-4 text-[#D4AF37]" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Languages Column */}
+          <div className="lg:col-span-6">
+            <div className="p-7 rounded-xl bg-[#f3f4f6] dark:bg-[#191a1f] border border-slate-200/80 dark:border-white/10 shadow-sm">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#108ce4] mb-6">
+                <Globe2 className="w-4 h-4" />
                 <span>{t.multilingualFluency}</span>
               </div>
 
               <div className="space-y-6">
                 {LANGUAGES_DATA.map((lang) => (
                   <div key={lang.name} className="space-y-2">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-base font-bold text-white">{lang.name}</span>
-                        <span className="font-arabic text-sm text-emerald-400">({lang.nativeName})</span>
+                        <span className="text-base font-bold text-[#10171f] dark:text-white">
+                          {lang.name}
+                        </span>
+                        <span className="font-arabic text-sm text-[#235088] dark:text-[#d4af37]">
+                          ({lang.nativeName})
+                        </span>
                       </div>
-                      <span className="text-xs font-medium text-[#D4AF37]">
+                      <span className="text-xs font-semibold text-[#108ce4]">
                         {lang.proficiency}
                       </span>
                     </div>
 
-                    {/* Progress Track */}
-                    <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden p-0.5">
+                    <div className="w-full h-2 bg-slate-200 dark:bg-[#252730] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-[#0F5132] via-[#D4AF37] to-[#E5C358] rounded-full transition-all duration-1000"
+                        className="h-full bg-[#108ce4] rounded-full transition-all duration-700"
                         style={{ width: `${lang.percentage}%` }}
                       />
                     </div>
 
-                    <p className="text-xs text-slate-400 leading-normal">
+                    <p className="text-xs text-[#606060] dark:text-[#9a9a9a] leading-relaxed">
                       {lang.description}
                     </p>
                   </div>
@@ -78,36 +74,37 @@ export const LanguagesSkillsSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Core Skills Tags (Disciplined unboxed typography + interactive copy) */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="p-8 rounded-2xl bg-[#10243E]/50 border border-slate-800 shadow-xl">
-              <div className="flex items-center justify-between mb-4">
-                <div className="text-xs font-semibold text-[#D4AF37] uppercase tracking-wider">
+          {/* Skills Column */}
+          <div className="lg:col-span-6">
+            <div className="p-7 rounded-xl bg-[#f3f4f6] dark:bg-[#191a1f] border border-slate-200/80 dark:border-white/10 shadow-sm">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-bold text-[#108ce4]">
                   {t.coreCompetencyMatrix}
-                </div>
-                <span className="text-[11px] text-slate-400">{t.clickToCopy}</span>
+                </span>
+                <span className="text-[11px] text-[#606060] dark:text-[#9a9a9a]">
+                  {t.clickToCopy}
+                </span>
               </div>
 
-              <p className="text-xs text-slate-300 leading-relaxed mb-6">
+              <p className="text-xs text-[#606060] dark:text-[#9a9a9a] leading-relaxed mb-5">
                 Specific academic and technological competencies acquired through intensive Dars-e-Nizami scholarship, university postgraduate study, and professional educator roles.
               </p>
 
-              {/* Zero-Pill Discipline: Rendered as clean, unboxed text blocks with subtle hover states */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {CORE_SKILLS.map((skill) => {
                   const isCopied = copiedSkill === skill;
                   return (
                     <button
                       key={skill}
                       onClick={() => handleCopySkill(skill)}
-                      className="p-3 rounded-xl bg-[#081524] border border-slate-800 hover:border-[#D4AF37]/50 text-left transition-all duration-200 flex items-center justify-between group"
+                      className="p-3 rounded-lg bg-white dark:bg-[#141519] border border-slate-200/80 dark:border-white/10 hover:border-[#108ce4] text-start transition-colors flex items-center justify-between gap-2 group cursor-pointer"
                     >
-                      <span className="text-xs font-medium text-slate-200 group-hover:text-[#D4AF37] transition-colors">
+                      <span className="text-xs font-semibold text-[#10171f] dark:text-slate-200 group-hover:text-[#108ce4] transition-colors">
                         {skill}
                       </span>
-                      <span className="text-slate-500 group-hover:text-slate-300 transition-colors">
+                      <span className="text-slate-400 shrink-0">
                         {isCopied ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
                         ) : (
                           <Copy className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                         )}
@@ -117,19 +114,17 @@ export const LanguagesSkillsSection: React.FC = () => {
                 })}
               </div>
 
-              {/* Academic Highlights Summary */}
-              <div className="mt-8 pt-6 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span>{t.academicSummary}</span>
-                </div>
-                <span className="text-[#D4AF37] font-medium">{isArabic ? 'فيصل آباد، باكستان' : 'Faisalabad, Pakistan'}</span>
+              <div className="mt-7 pt-5 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between text-xs text-[#606060] dark:text-[#9a9a9a]">
+                <span className="font-medium text-[#10171f] dark:text-slate-200">
+                  {t.academicSummary}
+                </span>
+                <span className="text-[#108ce4] font-semibold">
+                  {isArabic ? 'فيصل آباد، باكستان' : 'Faisalabad, Pakistan'}
+                </span>
               </div>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

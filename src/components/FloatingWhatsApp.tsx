@@ -92,15 +92,14 @@ export const FloatingWhatsApp: React.FC = () => {
       {/* Floating Tooltip greeting popup beside WhatsApp */}
       <div className="flex items-center gap-2">
         {showTooltip && (
-          <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 bg-[#0B192C] border border-[#D4AF37]/60 rounded-xl shadow-2xl animate-in slide-in-from-right duration-300">
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-            <div className="text-xs text-white">
-              <span className="font-semibold text-[#D4AF37]">Connect Directly</span>
-              <div className="text-[11px] text-slate-300">WhatsApp & Social Channels</div>
+          <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-[#191a1f] border border-slate-200 dark:border-white/15 rounded-xl shadow-lg">
+            <div className="text-xs">
+              <span className="font-bold text-[#108ce4]">Connect Directly</span>
+              <div className="text-[11px] text-[#606060] dark:text-[#9a9a9a]">WhatsApp & Social Channels</div>
             </div>
             <button
               onClick={() => setShowTooltip(false)}
-              className="p-0.5 text-slate-400 hover:text-white ml-1.5"
+              className="p-0.5 text-slate-400 hover:text-[#10171f] dark:hover:text-white ml-1 cursor-pointer"
               aria-label="Dismiss chat tooltip"
             >
               <X className="w-3.5 h-3.5" />
@@ -114,12 +113,8 @@ export const FloatingWhatsApp: React.FC = () => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp with Muhammad Bilal Shah"
-          className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#0F5132] to-[#25D366] text-white flex items-center justify-center shadow-2xl shadow-emerald-950/70 hover:scale-110 hover:shadow-[0_0_25px_rgba(37,211,102,0.6)] transition-all duration-300 border-2 border-[#D4AF37] group relative"
+          className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#0F5132] to-[#25D366] text-white flex items-center justify-center shadow-xl hover:scale-105 transition-all duration-200 border-2 border-white dark:border-[#191a1f] group"
         >
-          <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border border-white"></span>
-          </span>
           <MessageCircle className="w-7 h-7 fill-white/20 group-hover:scale-110 transition-transform" />
         </a>
       </div>
